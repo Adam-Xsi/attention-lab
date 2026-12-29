@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d12">
+<title>Attention Lab - inspect a small GPT in the browser</title>
+<meta name="description" content="A character-level GPT that runs in your browser and shows its attention weights as you type.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 1v14h14z' fill='%23f0a04b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#prompt">Skip to input</a>
+<header class="top">
+  <div>
+    <h1>Attention Lab</h1>
+    <p class="lede">A small GPT trained on Sherlock Holmes stories. It runs in your browser and shows where each attention head looks as you type.</p>
+  </div>
+  <dl class="specs" id="specs"></dl>
+</header>
+
+<main>
+  <p id="status" class="status" role="status">Loading model...</p>
+
+  <section class="panel input-panel" aria-labelledby="input-label">
+    <div class="row-between">
+      <label id="input-label" for="prompt" class="title">Input text</label>
+      <span id="meta" class="meta"></span>
+    </div>
+    <textarea id="prompt" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="notice" placeholder="Type some English text" disabled></textarea>
+    <p id="notice" class="notice" aria-live="polite"></p>
+    <div class="chips" id="examples" role="group" aria-label="Example inputs"></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel heads-panel" aria-labelledby="heads-title">
+      <h2 id="heads-title" class="title">All heads</h2>
+      <p class="hint">Rows are layers, columns are heads. Select one to inspect it.</p>
+      <div id="heads" class="heads" role="group" aria-label="Attention heads"></div>
+      <div id="found" class="found"></div>
+    </section>
+
+    <section class="panel detail-panel" aria-labelledby="detail-title">
+      <div class="row-between">
+        <h2 id="detail-title" class="title">Attention</h2>
+        <span class="legend" aria-hidden="true">0<i></i>1</span>
+      </div>
+      <p id="head-note" class="hint"></p>
+      <div class="map-wrap">
+        <canvas id="map" tabindex="0" role="img" aria-label="Attention heatmap" aria-describedby="map-help"></canvas>
+      </div>
+      <p id="readout" class="readout"></p>
+      <p id="map-help" class="hint">Each row is one character and shows how it spreads attention over earlier characters. Hover or use the arrow keys to inspect a cell. Click or press Enter to pin a row.</p>
+      <div class="focus">
+        <div class="row-between">
+          <h3 id="focus-title" class="subtitle">Focus</h3>
+          <button id="unpin" class="link" type="button" hidden>Follow last character</button>
+        </div>
+        <div id="strip" class="strip" aria-hidden="true"></div>
+        <p id="strip-summary" class="hint"></p>
+      </div>
+    </section>
+
+    <div class="side">
+      <section class="panel" aria-labelledby="pred-title">
+        <h2 id="pred-title" class="title">Next character</h2>
+        <p id="pred-hint" class="hint"></p>
+        <ol id="preds" class="preds"></ol>
+      </section>
+
+      <section class="panel" aria-labelledby="gen-title">
+        <h2 id="gen-title" class="title">Continue the text</h2>
+        <div class="row-between control">
+          <label for="temp">Temperature</label>
+          <output id="temp-out" for="temp">0.80</output>
+        </div>
+        <input id="temp" type="range" min="0.1" max="2" step="0.05" value="0.8" aria-describedby="temp-help">
+        <p id="temp-help" class="hint">Lower values favour the most likely characters. Higher values flatten the distribution.</p>
+        <div class="actions">
+          <button id="generate" class="primary" type="button" disabled>Generate 200 characters</button>
+          <button id="step" type="button" disabled>Add one</button>
+          <button id="reset" type="button" disabled>Undo</button>
+        </div>
+        <p id="output" class="output" tabindex="0" aria-label="Input and generated text"></p>
+        <p id="gen-status" class="sr-only" role="status"></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="notes" aria-label="About this model">
+    <div>
+      <h2 class="title">How to read this</h2>
+      <p>For every character, each head assigns weights to that character and the ones before it. The weights in a row add up to 1. The upper right triangle is empty because the model cannot see future characters.</p>
+    </div>
+    <div>
+      <h2 class="title">Measured heads</h2>
+      <p id="method">Heads are scored offline on repeated sequences.</p>
+    </div>
+    <div>
+      <h2 class="title">Limits</h2>
+      <p>The model reads at most <span data-spec="context">128</span> characters and knows only spelling and local phrasing. Attention weights show where a head reads from, which is not a full explanation of a prediction.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="https://github.com/Adam-Xsi/attention-lab">Source on GitHub</a>
+  <a href="https://github.com/Adam-Xsi/learning-in-public">learning-in-public</a>
+  <span>Training text by Arthur Conan Doyle, via <a href="https://www.gutenberg.org">Project Gutenberg</a></span>
+</footer>
+<noscript><p class="status">This demo needs JavaScript to run the model.</p></noscript>
+</body>
+</html>
