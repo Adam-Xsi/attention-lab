@@ -55,7 +55,8 @@ function windowOf(ids) {
 
 function clean(raw) {
   const mapped = raw.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')
-    .replace(/[\u2013\u2014]/g, "-").replace(/\t/g, " ").replace(/\r/g, "");
+    .replace(/[\u2013\u2014]/g, " - ").replace(/\t/g, " ").replace(/\r/g, "")
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
   const dropped = new Set();
   let text = "";
   for (const c of mapped) model.index.has(c) ? (text += c) : dropped.add(c);
