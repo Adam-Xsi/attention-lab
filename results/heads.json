@@ -1,0 +1,220 @@
+{
+ "sequences": 256,
+ "half_length": 64,
+ "chance": 0.0108,
+ "thresholds": {
+  "previous": 0.5,
+  "prefix": 0.2
+ },
+ "ablation": {
+  "random": {
+   "layer": 3,
+   "head": 1,
+   "first_half": 7.1474,
+   "before": 7.3262,
+   "after": 7.4289
+  },
+  "text": {
+   "layer": 3,
+   "head": 1,
+   "first_half": 1.2668,
+   "before": 1.3813,
+   "after": 1.3989
+  }
+ },
+ "short_repeat": {
+  "half_length": 16,
+  "max_prefix": 0.0491,
+  "first_half": 1.4022,
+  "second_half": 1.9333
+ },
+ "highlights": [
+  {
+   "layer": 0,
+   "head": 3,
+   "kind": "previous",
+   "label": "Previous character",
+   "score": 0.587,
+   "note": "Puts 59% of its attention on the previous character in random sequences."
+  }
+ ],
+ "heads": [
+  {
+   "layer": 0,
+   "head": 0,
+   "mean_distance": 3.67,
+   "random_previous": 0.1898,
+   "random_current": 0.0349,
+   "random_prefix": 0.0001,
+   "text_previous": 0.1755,
+   "text_current": 0.0339,
+   "text_prefix": 0.0001
+  },
+  {
+   "layer": 0,
+   "head": 1,
+   "mean_distance": 4.69,
+   "random_previous": 0.1289,
+   "random_current": 0.0806,
+   "random_prefix": 0.0,
+   "text_previous": 0.1273,
+   "text_current": 0.0783,
+   "text_prefix": 0.0
+  },
+  {
+   "layer": 0,
+   "head": 2,
+   "mean_distance": 6.05,
+   "random_previous": 0.1041,
+   "random_current": 0.0459,
+   "random_prefix": 0.0001,
+   "text_previous": 0.1082,
+   "text_current": 0.0501,
+   "text_prefix": 0.0001
+  },
+  {
+   "layer": 0,
+   "head": 3,
+   "mean_distance": 2.24,
+   "random_previous": 0.5865,
+   "random_current": 0.145,
+   "random_prefix": 0.0,
+   "text_previous": 0.5828,
+   "text_current": 0.1421,
+   "text_prefix": 0.0
+  },
+  {
+   "layer": 1,
+   "head": 0,
+   "mean_distance": 3.33,
+   "random_previous": 0.1486,
+   "random_current": 0.1516,
+   "random_prefix": 0.0,
+   "text_previous": 0.1775,
+   "text_current": 0.1609,
+   "text_prefix": 0.0002
+  },
+  {
+   "layer": 1,
+   "head": 1,
+   "mean_distance": 4.15,
+   "random_previous": 0.2359,
+   "random_current": 0.1892,
+   "random_prefix": 0.0002,
+   "text_previous": 0.2599,
+   "text_current": 0.1689,
+   "text_prefix": 0.0006
+  },
+  {
+   "layer": 1,
+   "head": 2,
+   "mean_distance": 4.04,
+   "random_previous": 0.2554,
+   "random_current": 0.173,
+   "random_prefix": 0.0001,
+   "text_previous": 0.2647,
+   "text_current": 0.1687,
+   "text_prefix": 0.0
+  },
+  {
+   "layer": 1,
+   "head": 3,
+   "mean_distance": 4.79,
+   "random_previous": 0.1687,
+   "random_current": 0.1305,
+   "random_prefix": 0.0,
+   "text_previous": 0.1634,
+   "text_current": 0.1396,
+   "text_prefix": 0.0012
+  },
+  {
+   "layer": 2,
+   "head": 0,
+   "mean_distance": 5.27,
+   "random_previous": 0.1625,
+   "random_current": 0.165,
+   "random_prefix": 0.0003,
+   "text_previous": 0.1804,
+   "text_current": 0.1711,
+   "text_prefix": 0.0023
+  },
+  {
+   "layer": 2,
+   "head": 1,
+   "mean_distance": 5.45,
+   "random_previous": 0.1806,
+   "random_current": 0.1631,
+   "random_prefix": 0.0003,
+   "text_previous": 0.1861,
+   "text_current": 0.142,
+   "text_prefix": 0.0008
+  },
+  {
+   "layer": 2,
+   "head": 2,
+   "mean_distance": 4.37,
+   "random_previous": 0.1873,
+   "random_current": 0.2169,
+   "random_prefix": 0.0,
+   "text_previous": 0.2143,
+   "text_current": 0.2041,
+   "text_prefix": 0.0
+  },
+  {
+   "layer": 2,
+   "head": 3,
+   "mean_distance": 3.5,
+   "random_previous": 0.1839,
+   "random_current": 0.1586,
+   "random_prefix": 0.0,
+   "text_previous": 0.2152,
+   "text_current": 0.1491,
+   "text_prefix": 0.0
+  },
+  {
+   "layer": 3,
+   "head": 0,
+   "mean_distance": 5.14,
+   "random_previous": 0.2097,
+   "random_current": 0.1562,
+   "random_prefix": 0.0006,
+   "text_previous": 0.24,
+   "text_current": 0.1355,
+   "text_prefix": 0.002
+  },
+  {
+   "layer": 3,
+   "head": 1,
+   "mean_distance": 17.35,
+   "random_previous": 0.0708,
+   "random_current": 0.0753,
+   "random_prefix": 0.0024,
+   "text_previous": 0.0592,
+   "text_current": 0.064,
+   "text_prefix": 0.0063
+  },
+  {
+   "layer": 3,
+   "head": 2,
+   "mean_distance": 11.21,
+   "random_previous": 0.0844,
+   "random_current": 0.0972,
+   "random_prefix": 0.0009,
+   "text_previous": 0.0966,
+   "text_current": 0.0832,
+   "text_prefix": 0.0027
+  },
+  {
+   "layer": 3,
+   "head": 3,
+   "mean_distance": 5.29,
+   "random_previous": 0.1908,
+   "random_current": 0.2231,
+   "random_prefix": 0.0002,
+   "text_previous": 0.2091,
+   "text_current": 0.2041,
+   "text_prefix": 0.0011
+  }
+ ],
+ "method": "Each head was scored on 256 sequences made of 64 characters repeated twice. A previous-character head puts at least 50% of its attention one position back. An induction-like head puts at least 20% on the character that followed the earlier occurrence. Spreading attention evenly would give 1.1%. Only the strongest head of each kind is marked. No induction-like head was found in this model; the highest score was 0.6%."
+}

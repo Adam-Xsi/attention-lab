@@ -1,0 +1,168 @@
+{
+ "config": {
+  "vocab_size": 75,
+  "context": 128,
+  "n_layer": 4,
+  "n_head": 4,
+  "d_model": 128,
+  "dropout": 0.0
+ },
+ "params": 813568,
+ "settings": {
+  "steps": 10000,
+  "batch_size": 32,
+  "context": 128,
+  "n_layer": 4,
+  "n_head": 4,
+  "d_model": 128,
+  "dropout": 0.0,
+  "lr": 0.002,
+  "warmup": 150,
+  "eval_every": 500,
+  "eval_batches": 24,
+  "seed": 1337,
+  "bf16": false
+ },
+ "torch": "2.16.0+cpu",
+ "threads": 8,
+ "history": [
+  {
+   "step": 0,
+   "train": 4.3166,
+   "val": 4.3155,
+   "seconds": 21.4
+  },
+  {
+   "step": 100,
+   "train": 2.4488,
+   "val": 2.4293,
+   "seconds": 26.7
+  },
+  {
+   "step": 250,
+   "train": 2.2401,
+   "val": 2.2255,
+   "seconds": 33.6
+  },
+  {
+   "step": 500,
+   "train": 1.8325,
+   "val": 1.837,
+   "seconds": 44.5
+  },
+  {
+   "step": 1000,
+   "train": 1.5438,
+   "val": 1.5664,
+   "seconds": 69.8
+  },
+  {
+   "step": 1500,
+   "train": 1.3967,
+   "val": 1.4362,
+   "seconds": 91.8
+  },
+  {
+   "step": 2000,
+   "train": 1.3299,
+   "val": 1.3769,
+   "seconds": 116.1
+  },
+  {
+   "step": 2500,
+   "train": 1.2854,
+   "val": 1.3415,
+   "seconds": 181.1
+  },
+  {
+   "step": 3000,
+   "train": 1.2504,
+   "val": 1.3217,
+   "seconds": 236.0
+  },
+  {
+   "step": 3500,
+   "train": 1.2236,
+   "val": 1.2992,
+   "seconds": 258.8
+  },
+  {
+   "step": 4000,
+   "train": 1.1996,
+   "val": 1.2785,
+   "seconds": 281.9
+  },
+  {
+   "step": 4500,
+   "train": 1.1742,
+   "val": 1.2723,
+   "seconds": 305.2
+  },
+  {
+   "step": 5000,
+   "train": 1.1491,
+   "val": 1.2483,
+   "seconds": 328.2
+  },
+  {
+   "step": 5500,
+   "train": 1.1348,
+   "val": 1.2453,
+   "seconds": 355.3
+  },
+  {
+   "step": 6000,
+   "train": 1.1152,
+   "val": 1.2363,
+   "seconds": 377.9
+  },
+  {
+   "step": 6500,
+   "train": 1.099,
+   "val": 1.2262,
+   "seconds": 403.2
+  },
+  {
+   "step": 7000,
+   "train": 1.0814,
+   "val": 1.2208,
+   "seconds": 428.5
+  },
+  {
+   "step": 7500,
+   "train": 1.0666,
+   "val": 1.2182,
+   "seconds": 450.9
+  },
+  {
+   "step": 8000,
+   "train": 1.0509,
+   "val": 1.2063,
+   "seconds": 475.5
+  },
+  {
+   "step": 8500,
+   "train": 1.0375,
+   "val": 1.2099,
+   "seconds": 499.9
+  },
+  {
+   "step": 9000,
+   "train": 1.027,
+   "val": 1.2076,
+   "seconds": 524.2
+  },
+  {
+   "step": 9500,
+   "train": 1.0209,
+   "val": 1.2091,
+   "seconds": 546.3
+  },
+  {
+   "step": 10000,
+   "train": 1.0143,
+   "val": 1.206,
+   "seconds": 568.8
+  }
+ ]
+}

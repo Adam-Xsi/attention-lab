@@ -1,0 +1,11 @@
+{
+ "baselines": {
+  "uniform": 4.3175,
+  "unigram": 3.0436,
+  "bigram": 2.3614
+ },
+ "full_val_loss": 1.2141,
+ "best_step": 10000,
+ "train_chars": 1999213,
+ "val_chars": 316294
+}

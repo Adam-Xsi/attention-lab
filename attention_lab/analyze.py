@@ -147,7 +147,7 @@ def plot_loss(history, base):
     ax.set(xlabel="training step", ylabel="cross-entropy (nats per character)", title="Training and validation loss")
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(alpha=0.2)
-    ax.legend(frameon=False, loc="center right")
+    ax.legend(frameon=False, loc="upper center")
     fig.tight_layout()
     fig.savefig(RESULTS / "loss.png")
     plt.close(fig)
@@ -158,7 +158,7 @@ def plot_heads(scores):
     panels = [("Previous character\n(random)", scores["random"][..., 0]),
               ("Prefix matching\n(repeated random)", scores["random"][..., 2]),
               ("Prefix matching\n(repeated text)", scores["text"][..., 2])]
-    fig, axes = plt.subplots(1, 3, figsize=(11, 3.8), dpi=130)
+    fig, axes = plt.subplots(1, 3, figsize=(11, 4.2), dpi=130)
     for ax, (title, m) in zip(axes, panels):
         ax.imshow(m, vmin=0, vmax=1, cmap="Blues")
         for (i, j), v in np.ndenumerate(m):
