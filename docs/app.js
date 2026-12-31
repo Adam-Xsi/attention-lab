@@ -1,9 +1,9 @@
 import { loadEngine, softmax, sample } from "./engine.js";
 
 const EXAMPLES = [
-  ["The rose", "The little prince had one rose on his planet. She was proud, but he loved her, and he watered her every morning. "],
-  ["The sunset", "On his tiny planet, the little prince could watch the sunset many times a day. One day he saw it forty-four times. "],
-  ["The fox", "The fox said to the little prince, you can only see well with the heart. What matters most is hidden from the eyes. "],
+  ["The rose", "The little prince had a single flower on his planet. He watered her each day and put her under a glass globe at night. "],
+  ["The sunset", "One day the little prince watched the sun set forty-four times. When you are very sad, he said, you love the sunset. "],
+  ["The fox", "The fox told the little prince: we see rightly only with the heart. The time you gave your rose makes her so dear. "],
 ];
 
 const $ = (id) => document.getElementById(id);
