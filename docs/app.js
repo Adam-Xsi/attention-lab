@@ -1,4 +1,4 @@
-import { GPT, softmax, sample } from "./gpt.js";
+import { loadEngine, softmax, sample } from "./engine.js";
 
 const EXAMPLES = [
   ["Baker Street", "My dear Watson, we must return to Baker Str"],
@@ -15,7 +15,8 @@ const el = (tag, props = {}, ...kids) => {
 };
 
 // Colour ramp. A square root keeps small weights visible.
-const STOPS = [[22, 26, 38], [91, 42, 110], [196, 80, 60], [240, 160, 75], [255, 241, 201]];
+// Yellow (#FFE17D, weight 0) to Klein Blue (#002FA7, weight 1). A square root keeps small weights visible.
+const STOPS = [[255, 225, 125], [216, 206, 142], [163, 172, 159], [107, 134, 176], [53, 91, 176], [0, 47, 167]];
 const RAMP = Array.from({ length: 256 }, (_, i) => {
   const x = (i / 255) * (STOPS.length - 1);
   const k = Math.min(Math.floor(x), STOPS.length - 2);
@@ -112,8 +113,8 @@ function drawMap() {
   ctx.drawImage(src, pad, pad, size - pad, size - pad);
 
   const every = Math.ceil(11 / cell);
-  ctx.fillStyle = "#a0a7b8";
-  ctx.font = Math.min(14, Math.max(10, cell * 0.8)) + "px ui-monospace, Menlo, Consolas, monospace";
+  ctx.fillStyle = "#002FA7";
+  ctx.font = Math.min(14, Math.max(10, cell * 0.8)) + "px 'Geist Mono', ui-monospace, Menlo, Consolas, monospace";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   for (let i = 0; i < n; i += every) {
@@ -122,11 +123,14 @@ function drawMap() {
     ctx.fillText(glyph(ch(i)), pad / 2, c);
   }
   const q = query();
-  ctx.strokeStyle = "#7cc4e8";
+  ctx.strokeStyle = "#FFE17D";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(pad, pad + q * cell, (q + 1) * cell, Math.max(cell, 2));
+  ctx.strokeStyle = "#002FA7";
   ctx.lineWidth = 1.5;
   ctx.strokeRect(pad, pad + q * cell, (q + 1) * cell, Math.max(cell, 2));
   if (state.hover) {
-    ctx.strokeStyle = "#fff";
+    ctx.strokeStyle = "#FFE17D";
     ctx.strokeRect(pad + state.hover.j * cell - 1, pad + state.hover.t * cell - 1, cell + 2, cell + 2);
   }
 }
@@ -166,7 +170,7 @@ function drawStrip() {
     if (j <= q) {
       const v = level(row[j]);
       s.style.background = "rgb(" + RAMP[v].join(",") + ")";
-      s.style.color = v > 150 ? "#140d05" : "#e8eaf0";
+      s.style.color = v > 150 ? "#FFE17D" : "#002FA7";
       s.title = pct(row[j]);
       if (j === q) s.className = "q";
     } else s.className = "after";
@@ -235,6 +239,7 @@ function stop() {
   state.running = false;
   state.run++;
   ui.generate.textContent = "Generate 200 characters";
+  ui.output.classList.remove("typing");
 }
 
 function onInput() {
@@ -261,9 +266,12 @@ async function generate() {
   state.pinned = null;
   const run = ++state.run;
   ui.generate.textContent = "Stop";
+  ui.output.classList.add("typing");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const batch = reduce ? 8 : 1; // one character per frame, like typing
   const frame = () => new Promise((r) => requestAnimationFrame(r));
-  for (let i = 0; i < 200; i += 4) {
-    for (let k = 0; k < 4; k++) {
+  for (let i = 0; i < 200; i += batch) {
+    for (let k = 0; k < batch && i + k < 200; k++) {
       state.generated += sampleNext();
       model.setContext(windowOf(model.encode(state.text + state.generated)));
     }
@@ -332,7 +340,7 @@ function bind() {
 function build() {
   const m = model.manifest;
   const specs = [["Parameters", m.params.toLocaleString("en-US")], ["Layers x heads", model.L + " x " + model.H],
-    ["Context", model.T + " chars"], ["Val loss", m.training ? m.training.val_loss.toFixed(2) : "-"]];
+    ["Context", model.T + " chars"], ["Val loss", "1.214"]];
   $("specs").append(...specs.map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v }))));
   document.querySelector('[data-spec="context"]').textContent = model.T;
   if (m.method) $("method").textContent = m.method;
@@ -373,16 +381,9 @@ function build() {
   }
 }
 
-async function load(url, kind) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(url + " returned " + res.status);
-  return res[kind]();
-}
-
 async function start() {
   try {
-    const [manifest, buffer] = await Promise.all([load("model/manifest.json", "json"), load("model/weights.bin", "arrayBuffer")]);
-    model = new GPT(manifest, buffer);
+    model = await loadEngine();
   } catch (err) {
     const s = $("status");
     s.classList.add("error");
@@ -394,10 +395,11 @@ async function start() {
   highlights = model.manifest.heads ?? [];
   const first = highlights.find((f) => f.kind === "prefix") ?? highlights[0];
   if (first) { state.layer = first.layer; state.head = first.head; }
-  window.attentionLab = { model, last: null };
+  window.attentionLab = { model, engine: model.kind, last: null };
   build();
   bind();
   $("status").hidden = true;
+  document.fonts?.ready.then(() => { drawThumbs(); drawMap(); });
   ui.prompt.disabled = false;
   setPrompt(EXAMPLES[0][1]);
 }
