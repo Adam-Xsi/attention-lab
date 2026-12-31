@@ -105,7 +105,10 @@ A likely reason for the missing induction head is that training text rarely repe
 
 ## What I learned
 
-To be filled in.
+- **A small model learns a lot from 2.0 M characters.** With 813,568 parameters the model reaches a validation loss of 1.214, well below the bigram baseline of 2.36. It spells words and follows punctuation and dialogue format, but the text has no meaning.
+- **Attention maps need a measurement.** Looking at the maps alone, it is tempting to name what a head does. Scoring heads on repeated sequences showed one clear previous-character head, no induction head, and two heads that look further back than the rest.
+- **The browser port needs a parity check.** Exporting weights as float16 and rewriting the forward pass in JavaScript is easy to get slightly wrong. Comparing logits with PyTorch on fixed inputs (max difference 0.0033) is what made the demo trustworthy.
+- **Caching keys and values keeps typing fast.** Reusing the cached prefix after edits keeps a keystroke at about 1.2 ms median in the browser.
 
 ## Credits
 

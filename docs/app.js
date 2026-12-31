@@ -341,7 +341,10 @@ function build() {
   const m = model.manifest;
   const specs = [["Parameters", m.params.toLocaleString("en-US")], ["Layers x heads", model.L + " x " + model.H],
     ["Context", model.T + " chars"], ["Val loss", "1.214"]];
-  $("specs").append(...specs.map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v }))));
+  const specCells = [...$("specs").children];
+  specs.forEach(([k, v], i) => {
+    if (specCells[i]) specCells[i].replaceChildren(el("dt", { textContent: k }), el("dd", { textContent: v }));
+  });
   document.querySelector('[data-spec="context"]').textContent = model.T;
   if (m.method) $("method").textContent = m.method;
 
