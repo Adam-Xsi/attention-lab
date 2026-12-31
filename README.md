@@ -105,7 +105,7 @@ A likely reason for the missing induction head is that training text rarely repe
 
 ## What I learned
 
-To be filled in.
+A small character-level transformer can learn English spelling and punctuation from a limited corpus without producing meaningful text. Its validation loss is lower than the bigram baseline, but the gap between training and validation loss shows overfitting. The attention analysis also shows that long-range attention does not necessarily imply that the model has learned induction heads.
 
 ## Credits
 
