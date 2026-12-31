@@ -197,7 +197,11 @@ function drawPreds() {
     r.pct.textContent = pct(probs[id]);
     r.btn.disabled = q !== n - 1;
     r.btn.style.opacity = q !== n - 1 ? "1" : "";
-    r.btn.setAttribute("aria-label", spoken(c) + ", " + pct(probs[id]));
+    if (c === " " || c === "\\n") {
+      r.btn.setAttribute("aria-label", shortName(c) + " " + spoken(c) + ", " + pct(probs[id]));
+    } else {
+      r.btn.removeAttribute("aria-label");
+    }
   });
 }
 
