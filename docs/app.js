@@ -3,7 +3,7 @@ import { loadEngine, softmax, sample } from "./engine.js";
 const EXAMPLES = [
   ["The rose", "The little prince had a single flower on his planet. He watered her each day and put her under a glass globe at night. "],
   ["The sunset", "One day the little prince watched the sun set forty-four times. When you are very sad, he said, you love the sunset. "],
-  ["The fox", "The fox told the little prince: we see rightly only with the heart. The time you gave your rose makes her so dear. "],
+  ["The fox", "The fox asked the little prince to tame him. Then you will be unique in all the world to me, he said, and I to you. "],
 ];
 
 const $ = (id) => document.getElementById(id);
