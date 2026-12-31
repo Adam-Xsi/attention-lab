@@ -73,9 +73,9 @@ Training took 569 seconds. Final train loss was 1.014 and validation loss 1.206 
 
 ![Training and validation loss](results/loss.png)
 
-**Samples** from the prompt "My dear Watson, " at temperature 0.8 ([more](results/samples.txt)):
+**Samples** from the prompt "It was a cold night in London, and " at temperature 0.8 ([more](results/samples.txt)):
 
-> My dear Watson, I made a small considerable are order of the footmarks, and when I read out the Countess to our stepfather. I sat silent, or the heart of a compassion of counternation.
+> It was a cold night in London, and I made a small considerable are orders to see that he was certainly placed in his chair. His clenched out were valued in his treasure.
 
 At this size the model gets spelling, punctuation and dialogue format right. The text has no meaning.
 
@@ -84,7 +84,7 @@ At this size the model gets spelling, punctuation and dialogue format right. The
 | | |
 | --- | --- |
 | Weights download | 1.63 MB (1.51 MB gzipped) |
-| JS logits vs PyTorch float32, max abs difference | 0.0036 (attention weights: 0.00035) |
+| JS logits vs PyTorch float32, max abs difference | 0.0033 (attention weights: 0.00035) |
 | Inference per keystroke, median / max over 26 keystrokes | 1.2 / 1.7 ms |
 | Full page update per keystroke (inference plus 17 heatmaps) | 4.2 / 11.3 ms |
 | Full forward pass from scratch | about 1 ms per character |

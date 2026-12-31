@@ -1,7 +1,7 @@
 import { loadEngine, softmax, sample } from "./engine.js";
 
 const EXAMPLES = [
-  ["Baker Street", "My dear Watson, we must return to Baker Str"],
+  ["London", "It was a cold night in London, and "],
   ["A question", '"What do you make of it, Holmes?" I asked. "It is a singular ca'],
   ["Opening line", "It was in the year 1895 that a combination of events, into whi"],
   ["Dialogue", '"I have come to consult you, Mr. Holmes."\n"Pray take a seat," said my fri'],

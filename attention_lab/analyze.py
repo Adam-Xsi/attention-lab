@@ -219,7 +219,7 @@ def main():
     plot_heads(scores)
 
     parts = []
-    prompt = "My dear Watson, "
+    prompt = "It was a cold night in London, and "
     for temp in (0.5, 0.8, 1.2):
         ids = model.generate(torch.tensor([tok.encode(prompt)]), 500, temp, torch.Generator().manual_seed(42))
         parts.append(f"--- temperature {temp} ---\n{tok.decode(ids[0])}\n")

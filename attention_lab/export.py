@@ -16,7 +16,7 @@ import torch
 from .data import ROOT, CharTokenizer
 from .model import GPT, GPTConfig
 
-PROBES = ["H", "My dear Watson, the case is", "It was a cold morning in March, and Holmes sat by the fire in Baker Street, reading the paper. " * 2]
+PROBES = ["H", "It was a cold night in London, and ", "It was a cold morning in March, and Holmes sat by the fire in Baker Street, reading the paper. " * 2]
 
 
 def load_checkpoint(path=ROOT / "checkpoints" / "model.pt"):
